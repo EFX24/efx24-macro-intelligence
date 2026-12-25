@@ -1,0 +1,262 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081321">
+<title>EFX_24™ | Global Macro Intelligence</title>
+<style>
+:root{--bg:#07111f;--panel:#0d1b2b;--panel2:#102238;--line:#20364d;--text:#edf5ff;--muted:#9bb0c6;--cyan:#42d6d0;--blue:#5b9dff;--gold:#e9bd67;--green:#42c99a;--red:#f07883;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1000px 500px at 75% -10%,#123454 0%,transparent 65%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+button{font:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 16px;background:#081523ef;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px}
+.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#1b536a,#0e263d);border:1px solid #39758a;display:grid;place-items:center;color:var(--gold);font-weight:900;letter-spacing:-2px;box-shadow:0 7px 24px #0005}
+.brand strong{display:block;font-size:17px;letter-spacing:.08em}
+.brand small{color:var(--muted);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.nav-label{padding:0 11px;color:#6f879f;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{border:1px solid transparent;background:transparent;color:#a9bbce;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}
+.nav button:hover,.nav button.active{background:linear-gradient(90deg,#15324a,#10253a);border-color:#25465e;color:white}
+.nav .ico{width:20px;text-align:center;color:var(--cyan);font-size:16px}
+.sidebar-foot{margin-top:auto;border:1px solid var(--line);background:#0c1c2c;border-radius:13px;padding:13px;color:var(--muted);font-size:12px}
+.sidebar-foot b{color:var(--gold);display:block;margin-bottom:4px}
+main{min-width:0;padding:24px clamp(16px,3vw,38px) 50px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:27px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+.topbar h1{font-size:clamp(22px,3vw,31px);margin:4px 0 0;letter-spacing:-.04em}
+.top-actions{display:flex;align-items:center;gap:9px}
+.pill,.btn{border:1px solid var(--line);background:#102237;color:#cfe0f1;padding:9px 12px;border-radius:10px;font-size:12px}
+.btn.primary{background:linear-gradient(135deg,#1b7180,#1760a2);border-color:#328d9b;color:white;font-weight:750}
+.status{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero{position:relative;overflow:hidden;border:1px solid #28506a;border-radius:20px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#102a42 0%,#10253a 48%,#12364a 100%);box-shadow:var(--shadow);margin-bottom:20px}
+.hero:after{content:"";position:absolute;width:340px;height:340px;border:1px solid #3c829044;border-radius:50%;right:-80px;top:-160px;box-shadow:0 0 0 35px #3c829018,0 0 0 75px #3c829010}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.hero h2{font-size:clamp(25px,4vw,43px);line-height:1.1;letter-spacing:-.045em;margin:12px 0}
+.hero p{max-width:680px;color:#b8cadd;margin:0 0 20px}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;color:#cce9ed;border:1px solid #397183;background:#12394b;padding:6px 10px;border-radius:999px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:27px 0 13px}
+.section-head h2{font-size:18px;margin:0;letter-spacing:-.02em}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(155deg,#102237,#0c1a29);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 8px 25px #0002}
+.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}
+.metric-icon{width:29px;height:29px;border-radius:9px;background:#15354a;color:var(--cyan);display:grid;place-items:center}
+.metric-value{font-size:23px;font-weight:800;letter-spacing:-.04em;margin:11px 0 2px}
+.metric-note{font-size:11px;color:#8299b0}
+.metric-value.placeholder{font-size:15px;letter-spacing:0;color:#b6c8d9;font-weight:650;margin-top:17px}
+.split{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.panel-title{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:15px}
+.panel-title h3{font-size:14px;margin:0}
+.panel-title span{font-size:10px;color:var(--muted)}
+.empty-state{height:190px;border:1px dashed #2b4963;border-radius:10px;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-size:12px}
+.empty-state b{display:block;color:#d7e5f3;font-size:13px;margin-bottom:5px}
+.list{display:grid;gap:0}
+.list-row{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #1c3044}
+.list-row:last-child{border:0}
+.list-row b{display:block;font-size:12px}
+.list-row small{color:var(--muted);font-size:10px}
+.badge{font-size:10px;border-radius:6px;padding:4px 7px;background:#183348;color:#9edbd9;white-space:nowrap;height:max-content}
+.badge.gold{background:#3a3020;color:#f0cb7d}
+.badge.red{background:#3b252d;color:#ff9ba3}
+.notice{border:1px solid #66532d;background:#2a2419;color:#d9c79d;border-radius:12px;padding:12px 14px;font-size:11px;margin-top:15px}
+.wide-card{margin-top:14px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:540px;font-size:12px}
+th{text-align:left;color:#829bb3;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:10px;border-bottom:1px solid var(--line)}
+td{padding:12px 10px;border-bottom:1px solid #1b3044;color:#d4e1ee}
+td.muted{color:var(--muted)}
+.page{display:none}
+.page.active{display:block}
+.content-page{background:linear-gradient(155deg,#102237,#0c1a29);border:1px solid var(--line);border-radius:17px;padding:22px}
+.content-page h2{margin:0 0 6px;font-size:22px}
+.content-page>p{color:var(--muted);margin-top:0}
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.feature{border:1px solid var(--line);background:#0b1a29;border-radius:12px;padding:16px}
+.feature h3{font-size:13px;margin:0 0 6px}
+.feature p{font-size:12px;color:var(--muted);margin:0}
+.footer{color:#71879d;font-size:10px;text-align:center;margin-top:28px;padding-top:18px;border-top:1px solid #1a2e42}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:720px){
+.app{display:block}
+.sidebar{position:sticky;z-index:5;top:0;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);display:block}
+.brand{padding:3px 5px 9px}
+.mark{width:34px;height:34px}
+.brand strong{font-size:14px}
+.nav-label,.sidebar-foot{display:none}
+.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}
+.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}
+.nav .ico{width:auto}
+main{padding:17px 13px 35px}
+.topbar{align-items:flex-start}
+.top-actions .pill{display:none}
+.hero{border-radius:15px}
+.grid{gap:9px}
+.card{padding:12px}
+.metric-value{font-size:19px}
+.split{grid-template-columns:1fr}
+.feature-grid{grid-template-columns:1fr}
+.section-head{margin-top:22px}
+.topbar h1{font-size:22px}
+}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.metric-value{font-size:17px}.metric-note{font-size:10px}.hero h2{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="mark">24</div><div><strong>EFX_24<span style="color:var(--gold)">™</span></strong><small>Macro Intelligence</small></div></div>
+  <div class="nav-label">Research workspace</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="overview"><span class="ico">◈</span> Overview</button>
+    <button data-page="currencies"><span class="ico">◎</span> Currencies</button>
+    <button data-page="calendar"><span class="ico">▦</span> Economic calendar</button>
+    <button data-page="markets"><span class="ico">◇</span> Markets</button>
+    <button data-page="centralbanks"><span class="ico">⌂</span> Central banks</button>
+    <button data-page="academy"><span class="ico">▤</span> Learning academy</button>
+    <button data-page="methodology"><span class="ico">✓</span> Research standards</button>
+  </nav>
+  <div class="sidebar-foot"><b>WEEKLY RESEARCH CYCLE</b>Sunday · 6:00 PM WAT<br>Prepared for the coming trading week.</div>
+</aside>
+<main>
+<header class="topbar">
+  <div><div class="eyebrow">Global research workspace</div><h1 id="pageTitle">Weekly intelligence overview</h1></div>
+  <div class="top-actions"><span class="pill">WAT · Africa/Lagos</span><button class="btn" id="themeBtn">Light mode</button></div>
+</header>
+
+<section class="page active" id="overview">
+  <div class="hero"><div class="hero-content">
+    <div class="eyebrow">EFX_24™ · Independent macro research</div>
+    <h2>Understand the forces<br>moving global markets.</h2>
+    <p>A structured weekly research and learning workstation. Review what happened, understand why it matters, and prepare for the economic events ahead — without trading signals or price predictions.</p>
+    <div class="hero-meta"><span class="tag">Weekly Sunday briefing</span><span class="tag">Global macro coverage</span><span class="tag">Education first · No signals</span></div>
+  </div></div>
+  <div class="section-head"><div><h2>Global macro dashboard</h2><p>Research indicators are populated only after source verification.</p></div><span class="status"><i class="dot"></i> Awaiting weekly research</span></div>
+  <div class="grid">
+    <div class="card"><div class="metric-top">Global growth <span class="metric-icon">↗</span></div><div class="metric-value placeholder">Research pending</div><div class="metric-note">GDP · PMIs · activity</div></div>
+    <div class="card"><div class="metric-top">Inflation pulse <span class="metric-icon">％</span></div><div class="metric-value placeholder">Research pending</div><div class="metric-note">CPI · PCE · PPI</div></div>
+    <div class="card"><div class="metric-top">Labour conditions <span class="metric-icon">▥</span></div><div class="metric-value placeholder">Research pending</div><div class="metric-note">Employment · wages · claims</div></div>
+    <div class="card"><div class="metric-top">Policy outlook <span class="metric-icon">⌂</span></div><div class="metric-value placeholder">Research pending</div><div class="metric-note">Rates · guidance · expectations</div></div>
+  </div>
+  <div class="split">
+    <div class="card wide-card"><div class="panel-title"><h3>Weekly macro narrative</h3><span>Sunday research update</span></div><div class="empty-state"><div><b>Your weekly intelligence report will appear here.</b>It will connect the week's verified developments to growth, inflation, employment, monetary policy, yields, currencies and commodities.</div></div></div>
+    <div class="card wide-card"><div class="panel-title"><h3>Coming week: key events</h3><span>Preview</span></div><div class="list">
+      <div class="list-row"><div><b>Central-bank decisions & speeches</b><small>Policy rates, guidance and communication</small></div><span class="badge gold">Review</span></div>
+      <div class="list-row"><div><b>Inflation releases</b><small>CPI, PCE and producer prices</small></div><span class="badge">Review</span></div>
+      <div class="list-row"><div><b>Growth & activity data</b><small>GDP, PMIs, retail sales and output</small></div><span class="badge">Review</span></div>
+      <div class="list-row"><div><b>Employment reports</b><small>Jobs, wages and unemployment</small></div><span class="badge">Review</span></div>
+    </div></div>
+  </div>
+  <div class="notice"><b>Data integrity:</b> This is the visual foundation, not a live data feed. No market figures are fabricated. Verified weekly research, source links, reporting periods and publication timestamps will be added in the research workflow.</div>
+</section>
+
+<section class="page" id="currencies">
+  <div class="content-page"><div class="eyebrow">Foreign exchange research</div><h2>Currency intelligence</h2><p>Compare economic fundamentals and policy divergence across major and relevant emerging-market currencies.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>USD · US dollar</h3><p>Fed policy, inflation, labour market, growth, Treasury yields and global dollar demand.</p></div>
+    <div class="feature"><h3>EUR · Euro</h3><p>ECB policy, euro-area activity, inflation dispersion, credit conditions and fiscal dynamics.</p></div>
+    <div class="feature"><h3>GBP · Pound sterling</h3><p>BoE policy, services inflation, wages, labour conditions and UK growth.</p></div>
+    <div class="feature"><h3>JPY · Japanese yen</h3><p>BoJ normalisation, wage growth, inflation, yield differentials and intervention context.</p></div>
+    <div class="feature"><h3>CHF · Swiss franc</h3><p>SNB policy, inflation, safe-haven flows and European risk conditions.</p></div>
+    <div class="feature"><h3>CAD · Canadian dollar</h3><p>BoC policy, domestic demand, employment and energy terms of trade.</p></div>
+    <div class="feature"><h3>AUD & NZD</h3><p>RBA/RBNZ policy, China exposure, commodities, housing and domestic demand.</p></div>
+    <div class="feature"><h3>Emerging markets</h3><p>Selected currencies assessed by inflation, external balances, reserves, policy credibility and risk.</p></div>
+  </div><div class="notice">Currency profiles will be completed with current verified releases and comparable historical context in each Sunday edition.</div></div>
+</section>
+
+<section class="page" id="calendar">
+  <div class="content-page"><div class="eyebrow">Forward-looking event preparation</div><h2>Economic calendar</h2><p>A weekly preview of what markets will be watching, prepared on Sunday and expressed in West Africa Time.</p>
+  <div class="table-wrap"><table><thead><tr><th>When (WAT)</th><th>Economy</th><th>Event</th><th>Previous</th><th>Consensus</th><th>Why it matters</th></tr></thead><tbody><tr><td colspan="6" class="muted">The next week's verified schedule, previous readings and consensus estimates will be entered in the Sunday report. Unavailable consensus will be labelled unavailable.</td></tr></tbody></table></div>
+  <div class="notice">The calendar distinguishes actual, previous, revised and consensus figures. Consensus is a market expectation, not an official statistic.</div></div>
+</section>
+
+<section class="page" id="markets">
+  <div class="content-page"><div class="eyebrow">Cross-asset research</div><h2>Global markets</h2><p>Understand the links between rates, currencies, commodities and risk appetite.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>Gold · XAU</h3><p>Real yields, nominal yields, the US dollar, inflation expectations, official-sector demand, ETF flows and geopolitical risk.</p></div>
+    <div class="feature"><h3>Silver · XAG</h3><p>Precious-metal dynamics alongside industrial demand, solar deployment, manufacturing and the gold/silver ratio.</p></div>
+    <div class="feature"><h3>Sovereign bonds</h3><p>Policy expectations, yield curves, term premium, real yields, auctions and fiscal supply.</p></div>
+    <div class="feature"><h3>Commodities</h3><p>WTI, Brent, natural gas, copper and other relevant markets through supply, demand, inventories and geopolitics.</p></div>
+    <div class="feature"><h3>Global equities</h3><p>Equity breadth, sector leadership, earnings, valuation and financial conditions.</p></div>
+    <div class="feature"><h3>Risk conditions</h3><p>Volatility, credit spreads, liquidity, capital flows and safe-haven demand.</p></div>
+  </div></div>
+</section>
+
+<section class="page" id="centralbanks">
+  <div class="content-page"><div class="eyebrow">Monetary policy monitor</div><h2>Central-bank intelligence</h2><p>Track decisions, statements, minutes, speeches and changes in reaction functions.</p>
+  <div class="table-wrap"><table><thead><tr><th>Institution</th><th>Core research focus</th><th>Latest review</th></tr></thead><tbody>
+  <tr><td>Federal Reserve</td><td>Inflation, employment, growth, financial conditions</td><td class="muted">Pending research</td></tr>
+  <tr><td>European Central Bank</td><td>Euro-area inflation, wages, credit and growth</td><td class="muted">Pending research</td></tr>
+  <tr><td>Bank of England</td><td>Services inflation, wages and labour slack</td><td class="muted">Pending research</td></tr>
+  <tr><td>Bank of Japan</td><td>Wages, inflation expectations and policy normalisation</td><td class="muted">Pending research</td></tr>
+  <tr><td>BoC · RBA · RBNZ · SNB · PBoC</td><td>Domestic mandates, external pressures and policy divergence</td><td class="muted">Pending research</td></tr>
+  </tbody></table></div></div>
+</section>
+
+<section class="page" id="academy">
+  <div class="content-page"><div class="eyebrow">Structured macroeconomics programme</div><h2>Learning academy</h2><p>The workstation is also your classroom. Research topics will connect directly to the concepts being taught, with separate explanations when a topic needs more attention.</p>
+  <div class="feature-grid">
+    <div class="feature"><h3>01 · Macroeconomic foundations</h3><p>GDP, output gaps, business cycles, productivity and economic growth.</p></div>
+    <div class="feature"><h3>02 · Inflation & price dynamics</h3><p>CPI, PCE, core measures, inflation expectations and transmission.</p></div>
+    <div class="feature"><h3>03 · Labour markets</h3><p>Employment, unemployment, wages, participation and labour-market slack.</p></div>
+    <div class="feature"><h3>04 · Monetary policy</h3><p>Central-bank mandates, reaction functions, policy rates and forward guidance.</p></div>
+    <div class="feature"><h3>05 · Bonds & interest rates</h3><p>Bond prices, yields, yield curves, real rates and term premia.</p></div>
+    <div class="feature"><h3>06 · Currency valuation</h3><p>Relative fundamentals, rate differentials, capital flows and external balances.</p></div>
+    <div class="feature"><h3>07 · Commodities & global trade</h3><p>Terms of trade, supply shocks, inventories and commodity currencies.</p></div>
+    <div class="feature"><h3>08 · Integrated macro analysis</h3><p>Build a coherent thesis from evidence, competing explanations and uncertainty.</p></div>
+  </div></div>
+</section>
+
+<section class="page" id="methodology">
+  <div class="content-page"><div class="eyebrow">Evidence before interpretation</div><h2>Research standards</h2><p>Every weekly edition follows a transparent evidence hierarchy.</p>
+  <div class="list">
+    <div class="list-row"><div><b>Official facts</b><small>Primary releases from statistical agencies, treasuries and central banks.</small></div><span class="badge">Tier 1</span></div>
+    <div class="list-row"><div><b>Market data</b><small>Identified provider, instrument, timestamp, units and methodology.</small></div><span class="badge">Tier 2</span></div>
+    <div class="list-row"><div><b>Consensus & expectations</b><small>Named provider and timestamp; never presented as official data.</small></div><span class="badge gold">Estimate</span></div>
+    <div class="list-row"><div><b>Analytical interpretation</b><small>Mechanisms, cross-market relationships, alternative explanations and uncertainty.</small></div><span class="badge">Analysis</span></div>
+  </div>
+  <div class="notice">No buy/sell calls. No guaranteed outcomes. No invented numbers. Missing, stale or conflicting information is explicitly disclosed.</div></div>
+</section>
+
+<div class="footer">EFX_24™ MACRO INTELLIGENCE · WEEKLY RESEARCH · EDUCATION FIRST · NO TRADING SIGNALS</div>
+</main>
+</div>
+
+<script>
+const titles={overview:"Weekly intelligence overview",currencies:"Currency intelligence",calendar:"Economic calendar",markets:"Global markets",centralbanks:"Central-bank intelligence",academy:"Learning academy",methodology:"Research standards"};
+
+document.querySelectorAll(".nav button").forEach(btn=>btn.addEventListener("click",()=>{
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(btn.dataset.page).classList.add("active");
+  document.getElementById("pageTitle").textContent=titles[btn.dataset.page];
+  window.scrollTo({top:0,behavior:"smooth"});
+}));
+
+document.getElementById("themeBtn").addEventListener("click",()=>{
+  const light=document.body.classList.toggle("light");
+  document.getElementById("themeBtn").textContent=light?"Dark mode":"Light mode";
+  document.documentElement.style.setProperty("--bg",light?"#edf3f8":"#07111f");
+  document.documentElement.style.setProperty("--panel",light?"#ffffff":"#0d1b2b");
+  document.documentElement.style.setProperty("--panel2",light?"#f5f8fb":"#102238");
+  document.documentElement.style.setProperty("--line",light?"#d1dce7":"#20364d");
+  document.documentElement.style.setProperty("--text",light?"#142437":"#edf5ff");
+  document.documentElement.style.setProperty("--muted",light?"#5c7085":"#9bb0c6");
+  if(light){
+    document.querySelectorAll(".card,.content-page,.feature").forEach(e=>{e.style.background="#fff";e.style.color="#142437"});
+    document.querySelectorAll(".feature p,.content-page>p,.list-row small").forEach(e=>e.style.color="#5c7085");
+  }else{
+    document.querySelectorAll(".card,.content-page,.feature").forEach(e=>{e.style.background="";e.style.color=""});
+    document.querySelectorAll(".feature p,.content-page>p,.list-row small").forEach(e=>e.style.color="");
+  }
+});
+</script>
+</body>
+</html>
